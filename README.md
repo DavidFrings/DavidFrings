@@ -6,13 +6,13 @@
 <p align="center">
 <a href="https://davidfrings.dev"><img src="cards/tile-website.svg" width="32.5%" alt="Website: davidfrings.dev"></a>
 <a href="https://www.linkedin.com/in/davidfrings-dev/"><img src="cards/tile-linkedin.svg" width="32.5%" alt="LinkedIn: davidfrings-dev"></a>
-<a href="mailto:you@example.dev"><img src="cards/tile-email.svg" width="32.5%" alt="Email: you@example.dev"></a>
+<a href="mailto:dev@davidfrings.dev"><img src="cards/tile-email.svg" width="32.5%" alt="Email: dev@davidfrings.dev"></a>
 </p>
 <p align="center">
-<img src="cards/activity.svg" width="100%" alt="191 contributions in the last 12 months. Current streak 0 days, 21 active days, busiest day 2026-11-07 with 68 contributions.">
+<img src="cards/activity.svg" width="100%" alt="199 contributions in the last 12 months. Current streak 1 day, 23 active days, busiest day 2026-11-07 with 68 contributions.">
 </p>
 <p align="center">
-<a href="https://wakatime.com/@f2ca40d4-dfbb-4764-9e49-8c1a7f94b14a"><img src="cards/wakatime.svg" width="100%" alt="WakaTime: 383 h coded in total, 3 h 45 m in the last 7 days."></a>
+<a href="https://wakatime.com/@f2ca40d4-dfbb-4764-9e49-8c1a7f94b14a"><img src="cards/wakatime.svg" width="100%" alt="WakaTime: 821 h coded in total, 3 h 45 m in the last 7 days."></a>
 </p>
 <p align="center">
 <a href="https://github.com/DavidFrings/PaRaMeRoS"><img src="cards/repo-parameros.svg" width="100%" alt="DavidFrings/PaRaMeRoS: Vue 3 + Vite PWA frontend with a Rust / Actix-Web and PostgreSQL (Diesel) backend."></a>
