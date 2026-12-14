@@ -919,18 +919,29 @@ LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE"
 
 
 def fetch_github() -> dict:
-    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not token:
+    # Try the personal token first, then fall back to the workflow token
+    tokens = [t for t in (os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_TOKEN")) if t]
+    if not tokens:
         sys.exit("set GH_TOKEN (a token with read:user scope to include private contributions)")
 
     aliases = "\n  ".join(
         f"r{i}: repository(owner: {json.dumps(full.split('/')[0])}, name: {json.dumps(full.split('/')[1])}) {{ ...Repo }}"
         for i, full in enumerate(FEATURED_REPOS))
     body = json.dumps({"query": GRAPHQL_QUERY % aliases, "variables": {"login": PROFILE["login"]}}).encode()
-    request = urllib.request.Request("https://api.github.com/graphql", data=body, headers={
-        "Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "profile-cards"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        payload = json.load(response)
+    for i, token in enumerate(tokens):
+        request = urllib.request.Request("https://api.github.com/graphql", data=body, headers={
+            "Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "profile-cards"})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                payload = json.load(response)
+            break
+        except urllib.error.HTTPError as err:
+            if err.code == 401 and i < len(tokens) - 1:
+                # Visible as a warning annotation in the Actions run summary
+                print("::warning::GH_TOKEN was rejected (401) - renew the secret; "
+                      "falling back to GITHUB_TOKEN (public contributions only)")
+                continue
+            sys.exit(f"GitHub GraphQL request failed (HTTP {err.code}): {err.read().decode('utf-8', 'replace')}")
     if payload.get("errors"):
         sys.exit(f"GraphQL errors: {json.dumps(payload['errors'], indent=2)}")
     result = payload["data"]
